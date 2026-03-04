@@ -5,6 +5,6 @@ class QuoteRequest < ApplicationRecord
   validate :buyer_must_be_buyer
 
   def buyer_must_be_buyer
-    errors.add(:add, "must be a buyer") unless buyer&.buyer?
+    errors.add(:buyer, "must be a buyer") unless buyer&.buyer?
   end
 end
