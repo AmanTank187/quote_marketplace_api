@@ -10,12 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_04_102509) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_04_104007) do
   create_table "cars", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "make", null: false
     t.string "model", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "dealer_offers", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "dealer_id", null: false
+    t.integer "price_pence", null: false
+    t.integer "quote_request_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["dealer_id"], name: "index_dealer_offers_on_dealer_id"
+    t.index ["quote_request_id"], name: "index_dealer_offers_on_quote_request_id"
+    t.check_constraint "price_pence > 0", name: "dealer_offers_price_positive"
   end
 
   create_table "quote_requests", force: :cascade do |t|
@@ -34,6 +45,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_04_102509) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "dealer_offers", "quote_requests"
+  add_foreign_key "dealer_offers", "users", column: "dealer_id"
   add_foreign_key "quote_requests", "cars"
   add_foreign_key "quote_requests", "users", column: "buyer_id"
 end

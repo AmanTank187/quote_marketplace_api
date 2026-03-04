@@ -1,5 +1,5 @@
 class User < ApplicationRecord
-  enum role: {
+  enum :role, {
     buyer: "buyer",
     dealer: "dealer"
   }
