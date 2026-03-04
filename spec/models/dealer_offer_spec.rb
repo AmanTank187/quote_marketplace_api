@@ -12,7 +12,7 @@ RSpec.describe DealerOffer, type: :model do
       end
     end
 
-    context "when dealer offer is provided by a user" do
+    context "when dealer is a buyer" do
       let(:user) { FactoryBot.create(:user, role: :buyer) }
       it "it is invalid" do
         expect(model).to be_invalid
@@ -20,11 +20,17 @@ RSpec.describe DealerOffer, type: :model do
       end
     end
 
-    context "a dealer can only make one offer" do
+    context "when dealer makes two offers for the same quote" do
       it "it is invalid" do
         model.save
         duplicate_model = model.dup
         expect(duplicate_model).to be_invalid
+      end
+    end
+
+    context "when attributes are valid" do
+      it "is valid" do
+        expect(model).to be_valid
       end
     end
   end
