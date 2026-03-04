@@ -19,5 +19,13 @@ RSpec.describe DealerOffer, type: :model do
         expect(model.errors[:dealer]).to include("must be a dealer")
       end
     end
+
+    context "a dealer can only make one offer" do
+      it "it is invalid" do
+        model.save
+        duplicate_model = model.dup
+        expect(duplicate_model).to be_invalid
+      end
+    end
   end
 end

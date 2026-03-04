@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_04_104007) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_04_142403) do
   create_table "cars", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "make", null: false
@@ -24,6 +24,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_04_104007) do
     t.integer "price_pence", null: false
     t.integer "quote_request_id", null: false
     t.datetime "updated_at", null: false
+    t.index ["dealer_id", "quote_request_id"], name: "index_dealer_offers_on_dealer_id_and_quote_request_id", unique: true
     t.index ["dealer_id"], name: "index_dealer_offers_on_dealer_id"
     t.index ["quote_request_id"], name: "index_dealer_offers_on_quote_request_id"
     t.check_constraint "price_pence > 0", name: "dealer_offers_price_positive"
