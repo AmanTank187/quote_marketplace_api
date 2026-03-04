@@ -24,8 +24,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_04_142403) do
     t.integer "price_pence", null: false
     t.integer "quote_request_id", null: false
     t.datetime "updated_at", null: false
-    t.index ["dealer_id", "quote_request_id"], name: "index_dealer_offers_on_dealer_id_and_quote_request_id", unique: true
     t.index ["dealer_id"], name: "index_dealer_offers_on_dealer_id"
+    t.index ["quote_request_id", "dealer_id"], name: "index_dealer_offers_on_quote_request_id_and_dealer_id", unique: true
     t.index ["quote_request_id"], name: "index_dealer_offers_on_quote_request_id"
     t.check_constraint "price_pence > 0", name: "dealer_offers_price_positive"
   end
