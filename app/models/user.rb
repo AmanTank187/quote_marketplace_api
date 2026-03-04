@@ -5,4 +5,5 @@ class User < ApplicationRecord
   }
 
   has_many :quote_requests, foreign_key: :buyer_id
+  has_many :dealer_offers, foreign_key: :dealer_id
 end
