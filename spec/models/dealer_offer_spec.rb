@@ -1,9 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe DealerOffer, type: :model do
-  let(:model) { FactoryBot.build(:dealer_offer, price_pence: price, dealer: user) }
+  let(:model) { build(:dealer_offer, price_pence: price, dealer: user) }
   let(:price) { 100 }
-  let(:user) { FactoryBot.create(:user, role: :dealer) }
+  let(:user) { create(:user, role: :dealer) }
   describe "validations" do
     context "when price_pence is 0" do
       let(:price) { 0 }
@@ -13,7 +13,7 @@ RSpec.describe DealerOffer, type: :model do
     end
 
     context "when dealer is a buyer" do
-      let(:user) { FactoryBot.create(:user, role: :buyer) }
+      let(:user) { create(:user, role: :buyer) }
       it "it is invalid" do
         expect(model).to be_invalid
         expect(model.errors[:dealer]).to include("must be a dealer")
