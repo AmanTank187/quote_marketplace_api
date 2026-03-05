@@ -8,5 +8,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
-  resources :quote_requests, only: [ :create ]
+  resources :quote_requests, only: [ :create ] do
+    resources :dealer_offers, only: [ :create ]
+  end
 end

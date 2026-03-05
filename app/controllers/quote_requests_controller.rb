@@ -18,7 +18,7 @@ class QuoteRequestsController < ApplicationController
   end
 
   def set_user
-    @current_user = User.first
+    @current_user = User.find_by(role: :buyer)
   end
 
   def quote_request_params

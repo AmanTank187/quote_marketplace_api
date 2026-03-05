@@ -10,7 +10,7 @@ RSpec.describe "QuoteRequests", type: :request do
     end
     context "post with car id" do
       it "returns 201" do
-        post "/quote_requests", params: params
+        expect { post "/quote_requests", params: params }.to change(QuoteRequest, :count).by(1)
 
         expect(response).to have_http_status(:created)
         body = JSON.parse(response.body)
