@@ -1,4 +1,3 @@
-Core tasks (aim: 60 min)
 1) Models + constraints
 
 Create:
